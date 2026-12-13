@@ -1,9 +1,616 @@
 <!DOCTYPE html>
-<html>
-<head>
-    <meta http-equiv="refresh" content="0; url=CellRefColors.html">
-</head>
-<body>
-    <p>Redirecting to <a href="CellRefColors.html">CellRefColors.html</a>...</p>
-</body>
+<html lang="en-US">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+        <meta name="description" content="The 7 colors Excel uses to highlight cell references in formulas, each with a border and fill color. Select a color to copy it.">
+        <meta name="theme-color" content="#217346">
+        <link rel="canonical" href="https://abarlett368.github.io/CellRefColors/">
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23217346'/%3E%3Ctext x='50' y='72' font-size='60' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='bold'%3EX%3C/text%3E%3C/svg%3E">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Excel Cell Reference Colors">
+        <meta property="og:title" content="Excel Cell Reference Colors">
+        <meta property="og:description" content="The 7 colors Excel uses to highlight cell references in formulas.">
+        <meta property="og:url" content="https://abarlett368.github.io/CellRefColors/">
+        <meta name="twitter:card" content="summary">
+        <meta name="twitter:title" content="Excel Cell Reference Colors">
+        <meta name="twitter:description" content="The 7 colors Excel uses to highlight cell references in formulas.">
+        <title>Excel Cell Reference Colors</title>
+        <style>
+            :root {
+                --font-ui: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+                --font-mono: Consolas, "Courier New", monospace;
+                --font-cell: Calibri, Candara, "Segoe UI", sans-serif;
+                --color-accent: #217346;
+                --color-text: #323130;
+                --color-muted: #605e5c;
+                --color-subtle: #6e6a68;
+                --color-background: #f5f5f5;
+                --color-ribbon: #f3f2f1;
+                --color-ribbon-border: #e1dfdd;
+                --color-surface: #ffffff;
+                --color-border: #e1dfdd;
+                --color-border-strong: #c8c6c4;
+                --color-control-border: #8a8886;
+                --color-focus: #005fcc;
+                --color-ribbon-text: #323130;
+                --color-fx: #217346;
+                --color-row-background: rgba(255, 255, 255, 0.95);
+                --color-scroll-track: #f3f2f1;
+                --color-scroll-thumb: #c8c6c4;
+                --transition-toast: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body {
+                font-family: var(--font-ui);
+                background: var(--color-background);
+                min-height: 100vh;
+                color: var(--color-text);
+                display: flex;
+                flex-direction: column;
+            }
+            .title-bar {
+                background: var(--color-accent);
+                height: 32px;
+                display: flex;
+                align-items: center;
+                padding: 0 12px;
+            }
+            .title-bar .filename {
+                color: #ffffff;
+                font-size: 12px;
+                opacity: 0.95;
+            }
+            .ribbon-tabs {
+                background: var(--color-ribbon);
+                border-bottom: 1px solid var(--color-ribbon-border);
+                display: flex;
+                padding: 0 12px;
+                font-size: 12px;
+                height: 36px;
+                align-items: flex-end;
+                overflow-x: auto;
+                white-space: nowrap;
+                scrollbar-width: none;
+            }
+            .ribbon-tabs::-webkit-scrollbar {
+                display: none;
+            }
+            .ribbon-tab {
+                padding: 7px 14px 9px;
+                color: var(--color-ribbon-text);
+                cursor: default;
+                border: 1px solid transparent;
+                border-bottom: none;
+                margin-right: 2px;
+                user-select: none;
+                font-weight: 400;
+                flex-shrink: 0;
+            }
+            .formula-bar {
+                background: var(--color-ribbon);
+                border-bottom: 1px solid var(--color-ribbon-border);
+                display: flex;
+                align-items: center;
+                padding: 2px 12px;
+                min-height: 36px;
+                flex-wrap: nowrap;
+            }
+            .name-box {
+                width: 82px;
+                min-width: 82px;
+                background: var(--color-surface);
+                border: 1px solid var(--color-control-border);
+                padding: 2px 6px;
+                font-size: 11px;
+                font-family: var(--font-cell);
+                height: 22px;
+                display: flex;
+                align-items: center;
+                color: var(--color-text);
+                flex-shrink: 0;
+            }
+            .formula-fx {
+                color: var(--color-fx);
+                font-style: italic;
+                font-weight: 400;
+                font-size: 11px;
+                margin-left: 8px;
+                font-family: var(--font-ui);
+                flex-shrink: 0;
+                cursor: default;
+                height: 22px;
+                display: flex;
+                align-items: center;
+            }
+            .formula-input {
+                flex: 1;
+                background: var(--color-surface);
+                border: 1px solid var(--color-control-border);
+                padding: 2px 10px;
+                font-size: 11px;
+                font-family: var(--font-cell);
+                margin: 0 8px;
+                min-height: 22px;
+                display: flex;
+                align-items: center;
+                gap: 1px;
+                color: var(--color-text);
+                overflow: hidden;
+                white-space: nowrap;
+            }
+            .formula-ref {
+                color: var(--ref-color);
+                font-size: 11px;
+                cursor: default;
+            }
+            .content-area {
+                background: var(--color-surface);
+                padding: 0;
+                flex: 1;
+            }
+            .sheet-container {
+                padding: 16px 20px;
+            }
+            .sheet-title {
+                font-size: 17px;
+                font-weight: 400;
+                letter-spacing: -0.2px;
+                color: var(--color-text);
+                margin-bottom: 3px;
+                padding-bottom: 6px;
+                border-bottom: 2px solid var(--color-accent);
+            }
+            .sheet-subtitle {
+                font-size: 12px;
+                line-height: 1.6;
+                color: var(--color-muted);
+                margin-bottom: 18px;
+            }
+            .color-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+                gap: 12px;
+            }
+            .color-card {
+                background: transparent;
+                transition: box-shadow 0.15s ease;
+            }
+            .color-card:hover {
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            }
+            .color-card:active {
+                transform: scale(0.995);
+            }
+            .excel-selection {
+                position: relative;
+                background: var(--bg-color);
+                padding: 14px 12px 12px 14px;
+                box-shadow: inset 0 0 0 2px var(--border-color);
+            }
+            .card-header {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin-bottom: 8px;
+            }
+            .cell-ref {
+                font-family: var(--font-cell);
+                font-size: 12px;
+                font-weight: 400;
+                color: var(--ref-color, var(--color-text));
+                line-height: 1.4;
+            }
+            .card-title {
+                font-family: var(--font-cell);
+                font-size: 12px;
+                color: var(--color-muted);
+                font-weight: 400;
+                line-height: 1.4;
+            }
+            .color-info {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+            .color-row {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 6px 10px;
+                background: var(--color-row-background);
+                border: 1px solid var(--color-border);
+                transition: all 0.15s ease;
+                min-height: 30px;
+                width: 100%;
+                color: inherit;
+                font: inherit;
+                text-align: left;
+                cursor: pointer;
+            }
+            .color-row:focus-visible {
+                outline: 3px solid var(--color-focus);
+                outline-offset: 2px;
+            }
+            .color-row:hover {
+                background: var(--color-surface);
+                border-color: var(--color-border-strong);
+                box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            }
+            .color-row .label {
+                font-size: 11px;
+                color: var(--color-muted);
+                width: 60px;
+                font-weight: 400;
+                letter-spacing: 0.4px;
+                flex-shrink: 0;
+            }
+            .color-row .mini-swatch {
+                width: 14px;
+                height: 14px;
+                flex-shrink: 0;
+            }
+            .color-row .hex-value {
+                font-family: var(--font-mono);
+                font-size: 12px;
+                font-weight: 400;
+                color: var(--color-text);
+                flex: 1;
+                letter-spacing: 0.3px;
+                font-variant-numeric: tabular-nums;
+            }
+            .site-info {
+                margin-top: 32px;
+                padding-top: 10px;
+                border-top: 1px solid var(--color-border);
+                font-size: 11px;
+                color: var(--color-subtle);
+                line-height: 1.5;
+            }
+            .site-info p {
+                margin: 0 0 6px 0;
+            }
+            .site-info .legal-title {
+                font-size: 12px;
+                letter-spacing: 0.3px;
+                font-weight: 400;
+            }
+            .site-info p:last-child {
+                margin-bottom: 0;
+            }
+            .copy-toast {
+                position: fixed;
+                bottom: 48px;
+                left: 50%;
+                transform: translateX(-50%) translateY(12px);
+                background: var(--color-surface);
+                color: var(--color-text);
+                padding: 8px 18px;
+                font-size: 13px;
+                opacity: 0;
+                transition: var(--transition-toast);
+                pointer-events: none;
+                z-index: 1000;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                border: 1px solid var(--color-border);
+                font-family: var(--font-ui);
+                will-change: transform, opacity;
+            }
+            .copy-toast.show {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+            @media (max-width: 639px) {
+                .title-bar { height: 40px; padding: 0 12px; }
+                .title-bar .filename { font-size: 13px; }
+                .ribbon-tabs { height: 40px; padding: 0 12px; font-size: 13px; }
+                .ribbon-tab { padding: 8px 12px 10px; }
+                .formula-bar { flex-wrap: nowrap; padding: 2px 12px; min-height: 40px; }
+                .name-box { width: 64px; min-width: 64px; height: 22px; font-size: 11px; }
+                .formula-fx { margin-left: 6px; font-size: 11px; height: 22px; display: flex; align-items: center; }
+                .formula-input { flex: 1; margin: 0 6px; min-height: 22px; font-size: 11px; padding: 2px 8px; }
+                .sheet-container { padding: 12px 10px; }
+                .sheet-title { font-size: 15px; }
+                .sheet-subtitle { font-size: 12px; line-height: 1.5; }
+                .color-grid { grid-template-columns: 1fr; gap: 10px; }
+                .excel-selection { padding: 12px 10px 10px 12px; }
+                .card-header { flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+                .cell-ref, .card-title { font-size: 13px; }
+                .color-info { gap: 5px; }
+                .color-row { padding: 6px 8px; }
+                .color-row .label { font-size: 12px; width: 64px; }
+                .color-row .hex-value { font-size: 12px; }
+                .color-row .mini-swatch { width: 20px; height: 20px; }
+                .site-info { margin-top: 24px; font-size: 11px; }
+                .copy-toast { font-size: 14px; padding: 10px 20px; bottom: 24px; width: 90%; text-align: center; }
+            }
+            @media (min-width: 640px) and (max-width: 1023px) {
+                .color-grid { grid-template-columns: repeat(2, 1fr); }
+                .sheet-container { padding: 16px 14px; }
+            }
+            @media (min-width: 1024px) and (max-width: 1439px) {
+                .color-grid { grid-template-columns: repeat(3, 1fr); }
+                .sheet-container { padding: 20px 28px; max-width: 1200px; margin: 0 auto; }
+            }
+            @media (min-width: 1440px) and (max-width: 1919px) {
+                .color-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+                .sheet-container { padding: 24px 40px; max-width: 1600px; margin: 0 auto; }
+                .sheet-title { font-size: 18px; }
+                .sheet-subtitle { font-size: 12px; }
+            }
+            @media (min-width: 1920px) {
+                .color-grid { grid-template-columns: repeat(5, 1fr); gap: 16px; }
+                .sheet-container { padding: 28px 52px; max-width: 1920px; margin: 0 auto; }
+                .sheet-title { font-size: 20px; }
+                .sheet-subtitle { font-size: 13px; }
+                .excel-selection { padding: 16px 14px 14px 16px; }
+                .card-header { gap: 10px; margin-bottom: 12px; }
+                .cell-ref, .card-title { font-size: 13px; }
+                .color-info { gap: 7px; }
+                .color-row { padding: 6px 10px; }
+                .color-row .label { font-size: 12px; width: 64px; }
+                .color-row .hex-value { font-size: 12px; }
+            }
+            @media (hover: none) and (pointer: coarse) {
+                .color-card:hover { box-shadow: none; }
+                .color-card:active { transform: scale(0.98); }
+                .color-row:hover { background: var(--color-row-background); border-color: var(--color-border); box-shadow: none; }
+                .color-row:active { background: var(--color-surface); border-color: var(--color-border-strong); }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .color-card, .color-row, .copy-toast { transition: none; }
+            }
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --color-background: #201f1e;
+                    --color-ribbon: #2d2c2b;
+                    --color-ribbon-border: #3f3d3b;
+                    --color-control-border: #797775;
+                    --color-focus: #005fcc;
+                    --color-ribbon-text: #e8e6e3;
+                    --color-fx: #5cb381;
+                    --color-scroll-track: #2d2c2b;
+                    --color-scroll-thumb: #605e5c;
+                }
+            }
+            ::-webkit-scrollbar { width: 8px; height: 8px; }
+            ::-webkit-scrollbar-track { background: var(--color-scroll-track); }
+            ::-webkit-scrollbar-thumb { background: var(--color-scroll-thumb); }
+            ::-webkit-scrollbar-thumb:hover { background: var(--color-subtle); }
+        </style>
+    </head>
+    <body>
+        <div class="title-bar">
+            <div class="filename" aria-hidden="true">https://abarlett368.github.io/CellRefColors</div>
+        </div>
+        <div class="ribbon-tabs" aria-hidden="true">
+            <div class="ribbon-tab">File</div>
+            <div class="ribbon-tab">Home</div>
+            <div class="ribbon-tab">Insert</div>
+            <div class="ribbon-tab">Page Layout</div>
+            <div class="ribbon-tab">Formulas</div>
+            <div class="ribbon-tab">Data</div>
+            <div class="ribbon-tab">Review</div>
+            <div class="ribbon-tab">View</div>
+            <div class="ribbon-tab">Help</div>
+        </div>
+        <div class="formula-bar">
+            <div class="name-box" aria-hidden="true">MS50</div>
+            <div class="formula-fx" aria-hidden="true">fx</div>
+            <div class="formula-input" id="formulaInput" role="img" aria-label="Example formula that shows cell reference colors">=AVERAGE(<span class="formula-ref" style="--ref-color: #326AC7;">A1</span>, <span class="formula-ref" style="--ref-color: #C0353E;">B1</span>, <span class="formula-ref" style="--ref-color: #8157B7;">C1</span>, <span class="formula-ref" style="--ref-color: #007C20;">D1</span>, <span class="formula-ref" style="--ref-color: #B03E84;">E1</span>, <span class="formula-ref" style="--ref-color: #B64900;">F1</span>, <span class="formula-ref" style="--ref-color: #267392;">G1</span>)</div>
+        </div>
+        <div class="content-area">
+            <div class="sheet-container">
+                <h1 class="sheet-title">Excel Cell Reference Colors</h1>
+                <div class="sheet-subtitle">The 7 colors Excel uses to highlight cell references in formulas, each with a border and fill color. Select a color to copy it.</div>
+                <div class="color-grid" id="colorGrid">
+                    <article class="color-card">
+                        <div class="excel-selection" style="--border-color: #326AC7; --bg-color: #EBF0F9;">
+                            <div class="card-header">
+                                <span class="cell-ref" style="--ref-color: #326AC7;">A1</span>
+                                <span class="card-title">Color 1</span>
+                            </div>
+                            <div class="color-info">
+                                <button class="color-row" type="button" data-hex="#326AC7" aria-label="Copy border color #326AC7 for A1"><span class="label">Border</span><span class="mini-swatch" style="background-color: #326AC7;" aria-hidden="true"></span><span class="hex-value">#326AC7</span></button>
+                                <button class="color-row" type="button" data-hex="#EBF0F9" aria-label="Copy fill color #EBF0F9 for A1"><span class="label">Fill</span><span class="mini-swatch" style="background-color: #EBF0F9;" aria-hidden="true"></span><span class="hex-value">#EBF0F9</span></button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="color-card">
+                        <div class="excel-selection" style="--border-color: #C0353E; --bg-color: #F9EBEC;">
+                            <div class="card-header">
+                                <span class="cell-ref" style="--ref-color: #C0353E;">B1</span>
+                                <span class="card-title">Color 2</span>
+                            </div>
+                            <div class="color-info">
+                                <button class="color-row" type="button" data-hex="#C0353E" aria-label="Copy border color #C0353E for B1"><span class="label">Border</span><span class="mini-swatch" style="background-color: #C0353E;" aria-hidden="true"></span><span class="hex-value">#C0353E</span></button>
+                                <button class="color-row" type="button" data-hex="#F9EBEC" aria-label="Copy fill color #F9EBEC for B1"><span class="label">Fill</span><span class="mini-swatch" style="background-color: #F9EBEC;" aria-hidden="true"></span><span class="hex-value">#F9EBEC</span></button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="color-card">
+                        <div class="excel-selection" style="--border-color: #8157B7; --bg-color: #F2EEF8;">
+                            <div class="card-header">
+                                <span class="cell-ref" style="--ref-color: #8157B7;">C1</span>
+                                <span class="card-title">Color 3</span>
+                            </div>
+                            <div class="color-info">
+                                <button class="color-row" type="button" data-hex="#8157B7" aria-label="Copy border color #8157B7 for C1"><span class="label">Border</span><span class="mini-swatch" style="background-color: #8157B7;" aria-hidden="true"></span><span class="hex-value">#8157B7</span></button>
+                                <button class="color-row" type="button" data-hex="#F2EEF8" aria-label="Copy fill color #F2EEF8 for C1"><span class="label">Fill</span><span class="mini-swatch" style="background-color: #F2EEF8;" aria-hidden="true"></span><span class="hex-value">#F2EEF8</span></button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="color-card">
+                        <div class="excel-selection" style="--border-color: #007C20; --bg-color: #E6F2E9;">
+                            <div class="card-header">
+                                <span class="cell-ref" style="--ref-color: #007C20;">D1</span>
+                                <span class="card-title">Color 4</span>
+                            </div>
+                            <div class="color-info">
+                                <button class="color-row" type="button" data-hex="#007C20" aria-label="Copy border color #007C20 for D1"><span class="label">Border</span><span class="mini-swatch" style="background-color: #007C20;" aria-hidden="true"></span><span class="hex-value">#007C20</span></button>
+                                <button class="color-row" type="button" data-hex="#E6F2E9" aria-label="Copy fill color #E6F2E9 for D1"><span class="label">Fill</span><span class="mini-swatch" style="background-color: #E6F2E9;" aria-hidden="true"></span><span class="hex-value">#E6F2E9</span></button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="color-card">
+                        <div class="excel-selection" style="--border-color: #B03E84; --bg-color: #F7ECF3;">
+                            <div class="card-header">
+                                <span class="cell-ref" style="--ref-color: #B03E84;">E1</span>
+                                <span class="card-title">Color 5</span>
+                            </div>
+                            <div class="color-info">
+                                <button class="color-row" type="button" data-hex="#B03E84" aria-label="Copy border color #B03E84 for E1"><span class="label">Border</span><span class="mini-swatch" style="background-color: #B03E84;" aria-hidden="true"></span><span class="hex-value">#B03E84</span></button>
+                                <button class="color-row" type="button" data-hex="#F7ECF3" aria-label="Copy fill color #F7ECF3 for E1"><span class="label">Fill</span><span class="mini-swatch" style="background-color: #F7ECF3;" aria-hidden="true"></span><span class="hex-value">#F7ECF3</span></button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="color-card">
+                        <div class="excel-selection" style="--border-color: #B64900; --bg-color: #F8EDE6;">
+                            <div class="card-header">
+                                <span class="cell-ref" style="--ref-color: #B64900;">F1</span>
+                                <span class="card-title">Color 6</span>
+                            </div>
+                            <div class="color-info">
+                                <button class="color-row" type="button" data-hex="#B64900" aria-label="Copy border color #B64900 for F1"><span class="label">Border</span><span class="mini-swatch" style="background-color: #B64900;" aria-hidden="true"></span><span class="hex-value">#B64900</span></button>
+                                <button class="color-row" type="button" data-hex="#F8EDE6" aria-label="Copy fill color #F8EDE6 for F1"><span class="label">Fill</span><span class="mini-swatch" style="background-color: #F8EDE6;" aria-hidden="true"></span><span class="hex-value">#F8EDE6</span></button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="color-card">
+                        <div class="excel-selection" style="--border-color: #267392; --bg-color: #E9F1F4;">
+                            <div class="card-header">
+                                <span class="cell-ref" style="--ref-color: #267392;">G1</span>
+                                <span class="card-title">Color 7</span>
+                            </div>
+                            <div class="color-info">
+                                <button class="color-row" type="button" data-hex="#267392" aria-label="Copy border color #267392 for G1"><span class="label">Border</span><span class="mini-swatch" style="background-color: #267392;" aria-hidden="true"></span><span class="hex-value">#267392</span></button>
+                                <button class="color-row" type="button" data-hex="#E9F1F4" aria-label="Copy fill color #E9F1F4 for G1"><span class="label">Fill</span><span class="mini-swatch" style="background-color: #E9F1F4;" aria-hidden="true"></span><span class="hex-value">#E9F1F4</span></button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="site-info">
+                    <p>
+                        <strong class="legal-title">DISCLAIMER AND TERMS OF USE</strong>
+                        <br>
+                        <i>Last updated: December 13, 2026</i>
+                    </p>
+                    <p>
+                        1. SCOPE AND INFORMATIONAL PURPOSE
+                        <br>
+                        This web page and its associated source repository (collectively, the "Site") publish hexadecimal color values observed in cell reference highlights within Microsoft Excel formulas. All content on the Site is provided strictly for general informational and technical reference purposes and does not constitute professional, technical, design, accessibility, or legal advice. You are solely responsible for evaluating and verifying the accuracy, suitability, and legal permissibility of any information obtained from the Site prior to relying upon or using it.
+                    </p>
+                    <p>
+                        2. INDEPENDENT OPERATION AND THIRD-PARTY TRADEMARKS
+                        <br>
+                        The Site is independently created and maintained by its author (the "Author") and is not affiliated with, sponsored by, authorized by, or endorsed by Microsoft Corporation or GitHub, Inc. Microsoft, Excel, GitHub, and any related names or marks referenced on the Site are trademarks or registered trademarks of their respective owners and are used solely for nominative identification of the products or services discussed. Nothing on the Site grants, by implication, estoppel, or otherwise, any license or right to use any trademark, trade dress, or other intellectual property of any third party.
+                    </p>
+                    <p>
+                        3. UNOFFICIAL OBSERVATIONS AND NO DUTY TO UPDATE
+                        <br>
+                        The color values presented on the Site are derived solely from the Author's independent empirical observation of specific software builds and display environments. They are not official vendor specifications, have not been reviewed or verified by Microsoft Corporation, and may vary across software versions, operating systems, themes, color profiles, or display hardware, or become outdated at any time without notice. The Author assumes no obligation to monitor, verify, update, or correct any content on the Site.
+                    </p>
+                    <p>
+                        4. DISCLAIMER OF WARRANTIES
+                        <br>
+                        TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, THE SITE AND ALL CONTENT PROVIDED THEREIN ARE OFFERED STRICTLY "AS IS" AND "AS AVAILABLE," WITHOUT REPRESENTATIONS OR WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, OR STATUTORY. THE AUTHOR EXPRESSLY DISCLAIMS ALL IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, ACCURACY, AND NON-INFRINGEMENT, AS WELL AS ANY WARRANTIES ARISING OUT OF COURSE OF DEALING, COURSE OF PERFORMANCE, OR USAGE OF TRADE. THE AUTHOR MAKES NO WARRANTY THAT THE SITE OR ITS CONTENT WILL BE ACCURATE, COMPLETE, RELIABLE, CURRENT, UNINTERRUPTED, SECURE, OR ERROR-FREE.
+                    </p>
+                    <p>
+                        5. LIMITATION OF LIABILITY
+                        <br>
+                        TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT AND UNDER NO THEORY OF LIABILITY—WHETHER IN CONTRACT, TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY, STATUTE, OR OTHERWISE—SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, DATA, BUSINESS, OR GOODWILL, ARISING OUT OF OR IN CONNECTION WITH YOUR ACCESS TO, USE OF, RELIANCE ON, OR INABILITY TO ACCESS OR USE THE SITE OR ITS CONTENT, EVEN IF THE AUTHOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. NOTHING IN THIS NOTICE EXCLUDES OR LIMITS ANY LIABILITY THAT CANNOT LAWFULLY BE EXCLUDED OR LIMITED UNDER APPLICABLE MANDATORY LAW.
+                    </p>
+                    <p>
+                        6. INTELLECTUAL PROPERTY
+                        <br>
+                        The Author claims no copyright in the underlying hexadecimal color values per se as factual data; however, the Author makes no representation or warranty regarding any third-party copyright, trademark, trade dress, or other rights that may apply to particular uses or combinations of such colors, responsibility for which rests solely with you. Except for unprotectable factual data, all rights, title, and interest in and to the Site—including its text, selection, arrangement, visual layout, and source code—are owned and reserved by the Author, subject only to mandatory exceptions under applicable law and the limited rights strictly required under GitHub's Terms of Service by virtue of public repository hosting.
+                    </p>
+                    <p>
+                        7. PRIVACY AND HOSTING INFRASTRUCTURE
+                        <br>
+                        The Site executes client-side, sets no cookies, employs no analytics or tracking technologies, and collects no personal data on behalf of the Author. The Site is hosted on GitHub Pages, a service operated by GitHub, Inc., which may collect and process technical request logs (such as IP addresses and browser metadata) in accordance with GitHub's Privacy Statement, over which the Author exercises no control. Hosting on GitHub Pages does not imply that GitHub, Inc. or Microsoft Corporation owns, operates, reviews, verifies, approves, sponsors, or endorses the Site.
+                    </p>
+                    <p>
+                        8. NOTICES AND DISPUTE RESOLUTION
+                        <br>
+                        If you believe that any material on the Site infringes your rights, or if you wish to raise any other legal concern regarding the Site, please submit a written notice by opening an issue in the repository at https://github.com/abarlett368/CellRefColors. The Author may, in the Author's sole discretion and without admission of liability or assumption of any ongoing duty, modify, restrict, or remove any content at any time. Before initiating formal legal proceedings, the parties shall attempt in good faith to resolve any dispute informally, without prejudice to either party's right to seek urgent injunctive or equitable relief where permitted by law.
+                    </p>
+                    <p>
+                        9. GENERAL PROVISIONS
+                        <br>
+                        The Author reserves the right to modify, suspend, or discontinue the Site, its content, or this Notice at any time without prior notice or liability. To the extent permitted by applicable law, this Notice and any dispute arising out of or relating to the Site shall be governed by the laws of the jurisdiction in which the Author is domiciled, excluding its conflict-of-laws rules, provided that nothing herein deprives you of any non-waivable statutory protection afforded to you by the mandatory laws of your habitual residence. If any provision of this Notice is held to be invalid, illegal, or unenforceable, that provision shall be enforced to the maximum extent permissible and the remaining provisions shall remain in full force and effect. No failure or delay by the Author in exercising any right under this Notice shall constitute a waiver of that right. Section headings are for convenience only and do not affect interpretation. This Notice creates no third-party beneficiary rights.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="copy-toast" id="copyToast" role="status" aria-live="polite" aria-atomic="true"></div>
+        <script>
+            (() => {
+                const grid = document.getElementById("colorGrid");
+                const status = document.getElementById("copyToast");
+                const timers = { status: null, announcement: null };
+
+                function showStatus(message) {
+                    status.classList.add("show");
+                    clearTimeout(timers.status);
+                    clearTimeout(timers.announcement);
+                    status.textContent = "";
+                    timers.announcement = setTimeout(() => {
+                        status.textContent = message;
+                    }, 50);
+                    timers.status = setTimeout(() => status.classList.remove("show"), 2400);
+                }
+
+                function fallbackCopy(text) {
+                    const textarea = document.createElement("textarea");
+                    const previousFocus = document.activeElement;
+                    textarea.value = text;
+                    textarea.setAttribute("readonly", "");
+                    textarea.style.position = "fixed";
+                    textarea.style.opacity = "0";
+
+                    let copied = false;
+                    try {
+                        document.body.appendChild(textarea);
+                        textarea.select();
+                        textarea.setSelectionRange(0, textarea.value.length);
+                        copied = document.execCommand("copy");
+                    } catch {
+                        copied = false;
+                    } finally {
+                        textarea.remove();
+                        if (previousFocus && previousFocus !== document.body && previousFocus.isConnected) {
+                            previousFocus.focus();
+                        }
+                    }
+                    return copied;
+                }
+
+                async function copyText(text) {
+                    let copied = false;
+                    if (navigator.clipboard && window.isSecureContext) {
+                        try {
+                            await navigator.clipboard.writeText(text);
+                            copied = true;
+                        } catch {
+                            copied = fallbackCopy(text);
+                        }
+                    } else {
+                        copied = fallbackCopy(text);
+                    }
+                    showStatus(copied ? `Copied ${text}.` : `Could not copy ${text}. Select the color to copy it manually.`);
+                }
+
+                grid.addEventListener("click", event => {
+                    const button = event.target.closest("button[data-hex]");
+                    if (!button) return;
+                    copyText(button.dataset.hex);
+                });
+            })();
+        </script>
+    </body>
 </html>
